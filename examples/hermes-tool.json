@@ -1,0 +1,20 @@
+{
+  "name": "runner_intel_query",
+  "description": "Query public 跑者线报 data, including team recruitments, pacer recruitments, brand benefits, brands, and races.",
+  "command": "runner-intel {args} --json",
+  "read_only": true,
+  "secrets_required": false,
+  "allowed_examples": [
+    "brands",
+    "races",
+    "teams --hide-closed",
+    "pacers --hide-closed",
+    "benefits --hide-closed",
+    "search \"兰州 跑鞋\" --types team,benefit",
+    "brand <id>",
+    "race <id>",
+    "team <id>",
+    "pacer <id>",
+    "benefit <id>"
+  ]
+}

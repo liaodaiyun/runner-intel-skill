@@ -1,0 +1,30 @@
+{
+  "name": "runner-intel-skill",
+  "version": "0.1.0",
+  "description": "Read-only Agent skill and CLI for querying public 跑者线报 runner intelligence.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liaodaiyun/runner-intel-skill.git"
+  },
+  "homepage": "https://github.com/liaodaiyun/runner-intel-skill#readme",
+  "bin": {
+    "runner-intel": "./bin/runner-intel.mjs",
+    "runner-intel-skill": "./bin/runner-intel.mjs"
+  },
+  "files": [
+    "bin/",
+    "docs/",
+    "examples/",
+    "README.md",
+    "SKILL.md"
+  ],
+  "scripts": {
+    "check": "node --check bin/runner-intel.mjs",
+    "smoke": "node bin/runner-intel.mjs capabilities --json && node bin/runner-intel.mjs brands --json --limit 3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

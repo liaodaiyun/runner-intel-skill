@@ -1,0 +1,271 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "跑者线报 Public Query API",
+    "version": "0.1.0",
+    "description": "Read-only public API for querying 跑者线报 team recruitments, pacer recruitments, brand benefits, brands, and races."
+  },
+  "servers": [
+    {
+      "url": "https://z.aizmy.com",
+      "description": "Production"
+    }
+  ],
+  "paths": {
+    "/api/recruitments": {
+      "get": {
+        "operationId": "listTeams",
+        "summary": "List public team recruitments",
+        "parameters": [
+          { "$ref": "#/components/parameters/Page" },
+          { "$ref": "#/components/parameters/Limit" },
+          { "$ref": "#/components/parameters/SortRecruitment" },
+          { "name": "race_id", "in": "query", "schema": { "type": "string" } },
+          { "name": "brand_id", "in": "query", "schema": { "type": "string" } },
+          { "name": "equipment", "in": "query", "schema": { "$ref": "#/components/schemas/Equipment" } },
+          { "name": "followers", "in": "query", "schema": { "type": "string", "enum": ["no", "preferred", "required", "yes"] } },
+          { "name": "gate", "in": "query", "schema": { "type": "string", "enum": ["has"] } },
+          { "$ref": "#/components/parameters/HideClosed" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public team recruitments",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PaginatedResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/recruitments/{id}": {
+      "get": {
+        "operationId": "getTeam",
+        "summary": "Get one public team recruitment",
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": {
+          "200": { "description": "Team recruitment detail" },
+          "404": { "description": "Not found" }
+        }
+      }
+    },
+    "/api/pacers": {
+      "get": {
+        "operationId": "listPacers",
+        "summary": "List public pacer recruitments",
+        "parameters": [
+          { "$ref": "#/components/parameters/Page" },
+          { "$ref": "#/components/parameters/Limit" },
+          { "$ref": "#/components/parameters/SortRecruitment" },
+          { "name": "race_id", "in": "query", "schema": { "type": "string" } },
+          { "name": "project", "in": "query", "schema": { "type": "string" } },
+          { "name": "benefit_tag", "in": "query", "schema": { "type": "string" } },
+          { "$ref": "#/components/parameters/HideClosed" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public pacer recruitments",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PaginatedResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pacers/{id}": {
+      "get": {
+        "operationId": "getPacer",
+        "summary": "Get one public pacer recruitment",
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": {
+          "200": { "description": "Pacer recruitment detail" },
+          "404": { "description": "Not found" }
+        }
+      }
+    },
+    "/api/brand-activities": {
+      "get": {
+        "operationId": "listBenefits",
+        "summary": "List public brand benefit activities",
+        "parameters": [
+          { "$ref": "#/components/parameters/Page" },
+          { "$ref": "#/components/parameters/Limit" },
+          { "$ref": "#/components/parameters/SortRecruitment" },
+          { "name": "brand_id", "in": "query", "schema": { "type": "string" } },
+          { "name": "equipment", "in": "query", "schema": { "$ref": "#/components/schemas/Equipment" } },
+          { "name": "benefit_tag", "in": "query", "schema": { "type": "string" } },
+          { "name": "requirement_tag", "in": "query", "schema": { "type": "string" } },
+          { "name": "task_tag", "in": "query", "schema": { "type": "string" } },
+          { "$ref": "#/components/parameters/HideClosed" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public brand benefit activities",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PaginatedResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/brand-activities/{id}": {
+      "get": {
+        "operationId": "getBenefit",
+        "summary": "Get one public brand benefit activity",
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": {
+          "200": { "description": "Brand benefit activity detail" },
+          "404": { "description": "Not found" }
+        }
+      }
+    },
+    "/api/brands": {
+      "get": {
+        "operationId": "listBrands",
+        "summary": "List brands",
+        "responses": {
+          "200": {
+            "description": "Brands",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Brand" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/brands/{id}": {
+      "get": {
+        "operationId": "getBrand",
+        "summary": "Get one brand with public teams and benefits",
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": {
+          "200": { "description": "Brand detail" },
+          "404": { "description": "Not found" }
+        }
+      }
+    },
+    "/api/races": {
+      "get": {
+        "operationId": "listRaces",
+        "summary": "List races",
+        "parameters": [
+          { "name": "sort", "in": "query", "schema": { "type": "string", "enum": ["date", "teams"] } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Races",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Race" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/races/{id}": {
+      "get": {
+        "operationId": "getRace",
+        "summary": "Get one race with public recruitments",
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": {
+          "200": { "description": "Race detail" },
+          "404": { "description": "Not found" }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "Id": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "string" },
+        "description": "Record id or slug."
+      },
+      "Page": {
+        "name": "page",
+        "in": "query",
+        "schema": { "type": "integer", "minimum": 1, "default": 1 }
+      },
+      "Limit": {
+        "name": "limit",
+        "in": "query",
+        "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 }
+      },
+      "SortRecruitment": {
+        "name": "sort",
+        "in": "query",
+        "schema": { "type": "string", "enum": ["newest", "deadline"], "default": "newest" }
+      },
+      "HideClosed": {
+        "name": "hide_closed",
+        "in": "query",
+        "schema": { "type": "string", "enum": ["true", "false"] }
+      }
+    },
+    "schemas": {
+      "Equipment": {
+        "type": "string",
+        "enum": ["shoes", "apparel", "bag", "socks", "hat", "watch", "tape", "gel", "electrolyte", "other"]
+      },
+      "PaginatedResponse": {
+        "type": "object",
+        "properties": {
+          "data": { "type": "array", "items": { "type": "object" } },
+          "total": { "type": "integer" },
+          "page": { "type": "integer" },
+          "limit": { "type": "integer" }
+        }
+      },
+      "Brand": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "englishName": { "type": ["string", "null"] },
+          "category": { "type": ["string", "null"] },
+          "intro": { "type": ["string", "null"] },
+          "raceCount": { "type": "integer" },
+          "activityCount": { "type": "integer" }
+        }
+      },
+      "Race": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "year": { "type": "integer" },
+          "city": { "type": "string" },
+          "province": { "type": "string" },
+          "raceDate": { "type": "string", "format": "date-time" },
+          "totalSlots": { "type": "integer" }
+        }
+      }
+    }
+  }
+}
